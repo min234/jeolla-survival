@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전라도에서 살아남기</title>
+<style>
+:root{--bg:#0b0b0e;--fg:#fff;--mut:#aaa;--y:#ffd45a;--g:#7dffa1;--p:#ff8ac4}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
+h1{color:var(--y);margin:0;font-size:clamp(26px,6vw,44px);text-align:center}.sub{color:var(--mut);margin:6px 0 22px;text-align:center}
+.big{display:block;width:min(420px,100%);text-align:center;padding:16px;border-radius:14px;font-size:20px;font-weight:800;text-decoration:none;margin:6px 0}
+.go{background:var(--y);color:#111}.cont{background:#1f6f78;color:#fff;display:none}
+details{width:min(640px,100%);margin-top:22px;background:#15151b;border-radius:12px;padding:10px 14px}summary{cursor:pointer;font-weight:700}
+table{border-collapse:collapse;width:100%;margin-top:8px}td{padding:9px 6px;border-bottom:1px solid #222;font-size:14px}a{color:var(--g);text-decoration:none;font-weight:700}a.b{color:var(--p)}
+.keys{color:#ccc;font-size:13px;line-height:1.7;width:min(640px,100%);margin-top:18px}button{margin-top:14px;background:#333;color:#fff;border:0;padding:8px 14px;border-radius:8px}
+</style></head><body>
+<h1>전라도에서 살아남기</h1><div class="sub">노다빈, 대통령 되다 — 군산에서 서울까지</div>
+<a class="big go" href="stage1.html">▶ 처음부터 (군산)</a>
+<a class="big cont" id="cont" href="#">⏩ 이어하기</a>
+<div class="keys"><b>PC</b> ←→↑↓ 이동 · Z 공격(꾹: 모아베기) · X 점프 · A 구르기 · S 막기/받아치기 · C 일섬 · D 약점템 · Space 캡틴홍어 · F 수곤 돌격 · Enter 확인<br>
+<b>휴대폰</b> 가로로 돌리고, 왼쪽 조이스틱 + 오른쪽 버튼. 화면을 톡 치면 '확인'.</div>
+<details><summary>스테이지·보스 바로가기</summary><table>
+<tr><td>1 군산</td><td><a href="stage1.html">시작</a></td><td><a class="b" href="boss.html">용끼리누</a></td></tr>
+<tr><td>2 영광</td><td><a href="stage2.html">시작</a></td><td><a class="b" href="boss2.html">승미고</a></td></tr>
+<tr><td>3 전주</td><td><a href="stage3.html">시작</a></td><td><a class="b" href="boss3.html">눈사람</a></td></tr>
+<tr><td>4 광주</td><td><a href="stage4.html">시작</a></td><td><a class="b" href="boss4.html">거대 로봇</a></td></tr>
+<tr><td>5 서울</td><td><a href="stage5.html">시작</a></td><td><a class="b" href="boss5.html">조민기·조현준</a></td></tr>
+<tr><td>엔딩</td><td colspan="2"><a class="b" href="ending.html">운명의 도박 → 엔딩</a></td></tr>
+</table><button onclick="try{localStorage.removeItem('jeolla_save')}catch(e){};this.textContent='저장 지움 ✔';document.getElementById('cont').style.display='none'">이어하기 저장 지우기</button></details>
+<script>try{const v=JSON.parse(localStorage.getItem('jeolla_save')||'null');if(v&&v.stage>=1&&v.stage<5){const c=document.getElementById('cont');c.href='stage'+(v.stage+1)+'.html';c.textContent=`⏩ 이어하기 — ${v.stage+1}스테이지 (Lv ${v.lv} · 지지율 ${v.support}%)`;c.style.display='block'}}catch(e){}</script>
+</body></html>
