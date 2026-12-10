@@ -505,14 +505,12 @@ function shopUpdate() {
   if (pressed('KeyZ') || (S.shopFrom !== 'boss' && pressed('Enter'))) {
     const it = L[S.shopSel];
     if (S.coins < it.price) { say('돈이 모자라요', '#ff8a8a', 60); sfx('nope'); }
-    else if (it.max && S.items[it.id] >= it.max) { say(`최대 ${it.max}개까지`, '#ccc', 60); }
-    else if (!it.max && it.id !== 'bread' && it.id !== 'banner' && S.bought[it.id]) { say('이미 샀어요', '#ccc', 60); }
     else { S.coins -= it.price; S.bought[it.id] = (S.bought[it.id] || 0) + 1; sfx('coin');
       if (it.id === 'bread') p.hp = Math.min(p.maxHp, p.hp + 25);
       if (it.id === 'armor') { p.maxHp += 10; p.hp += 10; }
       if (it.id === 'whet') p.atkMul += 0.15;
       if (it.id === 'banner') addSup(2);
-      if (it.id === 'shoes') p.dodgeMul = 0.7;
+      if (it.id === 'shoes') p.dodgeMul = Math.max(0.3, (p.dodgeMul || 1) * 0.7);
       if (it.id === 'chicken') S.items.chicken++;
       say(`${it.name} 구입!`, '#7dffa1', 60); }
   }
@@ -523,7 +521,7 @@ function drawShop() {
   g.fillStyle = 'rgba(0,0,0,.78)'; g.fillRect(0, 0, W, H);
   text(S.shopFrom === 'end' ? '광주 가기 전 장보기' : S.shopFrom === 'boss' ? '⚠ 눈사람 앞 — 마지막 준비' : '전주 남부시장', W / 2, 80, 36, S.shopFrom === 'boss' ? '#ff8ac4' : '#ffd45a', 'center');
   text(`가진 돈 ${S.coins}원 · 체력 ${Math.round(S.p.hp)}/${S.p.maxHp} · 지지율 ${S.support.toFixed(1)}%`, W / 2, 118, 18, '#fff', 'center');
-  CFG.shop.forEach((it, i) => { const y = 150 + i * 56, sel = i === S.shopSel, owned = it.max ? S.items[it.id] >= it.max : S.bought[it.id] && it.id !== 'bread' && it.id !== 'banner';
+  CFG.shop.forEach((it, i) => { const y = 150 + i * 56, sel = i === S.shopSel, owned = false;
     g.fillStyle = it.weak ? (sel ? '#ff8ac455' : '#ff8ac422') : sel ? '#ffd45a33' : '#ffffff10'; g.beginPath(); g.roundRect(W / 2 - 300, y, 600, 48, 10); g.fill(); if (sel) { g.strokeStyle = '#ffd45a'; g.lineWidth = 2; g.stroke(); }
     text(it.name + (it.max ? ` (${S.items[it.id]}/${it.max})` : ''), W / 2 - 280, y + 31, 22, owned ? '#777' : it.weak ? '#ff8ac4' : '#fff'); if (it.weak) text('약점', W / 2 - 335, y + 30, 15, '#ff8ac4'); text(it.desc, W / 2 - 80, y + 31, 18, '#ccc'); text(owned ? (it.max ? '가득' : '구입함') : it.price + '원', W / 2 + 280, y + 31, 20, S.coins >= it.price && !owned ? '#7dffa1' : '#ff8a8a', 'right'); });
   text(S.shopFrom === 'boss' ? '↑↓ 고르기 · Z 사기 · Enter 나가서 보스전 시작' : '↑↓ 고르기 · Z 사기 · X 나가기', W / 2, H - 30, 18, '#aaa', 'center');
