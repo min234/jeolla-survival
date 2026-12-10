@@ -1,4 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="a/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>전라도에서 살아남기</title>
 <style>
 :root{--bg:#0b0b0e;--fg:#fff;--mut:#aaa;--y:#ffd45a;--g:#7dffa1;--p:#ff8ac4}
@@ -24,4 +25,5 @@ table{border-collapse:collapse;width:100%;margin-top:8px}td{padding:9px 6px;bord
 <tr><td>엔딩</td><td colspan="2"><a class="b" href="ending.html">운명의 도박 → 엔딩</a></td></tr>
 </table><button onclick="try{localStorage.removeItem('jeolla_save')}catch(e){};this.textContent='저장 지움 ✔';document.getElementById('cont').style.display='none'">이어하기 저장 지우기</button></details>
 <script>try{const v=JSON.parse(localStorage.getItem('jeolla_save')||'null');if(v&&v.stage>=1&&v.stage<5){const c=document.getElementById('cont');c.href='stage'+(v.stage+1)+'.html';c.textContent=`⏩ 이어하기 — ${v.stage+1}스테이지 (Lv ${v.lv} · 지지율 ${v.support}%)`;c.style.display='block'}}catch(e){}</script>
+<script src="fs.js"></script>
 </body></html>
