@@ -798,6 +798,7 @@ load().then(() => { demo();
   if (['sugontest','pettest','ulttest','optest','bot','walk','rolltest','guardtest','specialtest'].some(k => new URLSearchParams(location.search).has(k))) { for (let i = 0; i < (new URLSearchParams(location.search).has('rolltest') ? 120 : new URLSearchParams(location.search).has('ulttest') ? 120 : new URLSearchParams(location.search).has('pettest') ? 200 : new URLSearchParams(location.search).has('sugontest') ? 90 : new URLSearchParams(location.search).has('optest') ? 400 : new URLSearchParams(location.search).has('specialtest') ? 40 : new URLSearchParams(location.search).has('guardtest') ? 600 : 12000) && !S.dead && !S.clear; i++) update(); document.title = window.__st + ` taken=${S.stats.taken} hits=${S.stats.hits} lock=${JSON.stringify(S.lock)} charm=${S.charm} cctv=${S.cctv} act=${S.p.act&&S.p.act.k} down=${S.p.down} msg=${S.msg.map(m=>m.text).join("|")} en=${S.enemies.map(e=>e.type+":"+Math.round(e.x)+":"+Math.round(e.hp)+":"+e.dead).join(",")}`; }
   requestAnimationFrame(loop); });
 </script>
+<script src="skills.js"></script>
 <script src="touch.js"></script>
 <script src="fs.js"></script>
 </body>

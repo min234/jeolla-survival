@@ -28,11 +28,14 @@
     ['KeyZ', 'Z', '공격', 13, 6, 17], ['KeyX', 'X', '점프', 2.5, 15, 14], ['KeyA', 'A', '구르기', 22, 21, 13],
     ['KeyS', 'S', '막기', 12, 27, 13], ['KeyC', 'C', '일섬', 2.5, 34, 12], ['Space', '궁', '캡틴홍어', 23, 40, 12],
     ['KeyD', 'D', '약점템', 13, 47, 11], ['KeyF', 'F', '수곤', 3, 52, 11],
+    // 아래 줄: 연속 스킬 (공격 중에 눌러 이어 쓰기)
+    ['KeyQ', 'Q', '올려베기', 60, 3, 12], ['KeyW', 'W', '돌진', 51, 3, 12], ['KeyE', 'E', '회오리', 42, 3, 12], ['KeyR', 'R', '지진', 33, 3, 12],
   ];
   for (const [code, t, sub, r, b, s] of B) {
     const el = document.createElement('div'); el.className = 'b';
     el.style.cssText = `right:${r}vw;bottom:${b}vh;width:${s}vh;height:${s}vh;font-size:${s * 0.3}vh`;
     el.innerHTML = `${t}<small>${sub}</small>`; tc.appendChild(el);
+    el.dataset.code = code;
     const on = e => { e.preventDefault(); unlock(); el.classList.add('on'); key(code, true); };
     const off = e => { e.preventDefault(); el.classList.remove('on'); key(code, false); };
     el.addEventListener('touchstart', on, { passive: false }); el.addEventListener('touchend', off, { passive: false }); el.addEventListener('touchcancel', off, { passive: false });
@@ -61,4 +64,8 @@
   const cv = document.querySelector('canvas');
   if (cv) cv.addEventListener('touchstart', e => { e.preventDefault(); unlock(); key('Enter', true); setTimeout(() => key('Enter', false), 60); }, { passive: false });
   document.addEventListener('gesturestart', e => e.preventDefault());
+  // 스킬 쿨타임이면 버튼을 어둡게 + 남은 칸 표시
+  const skBtns = [...tc.querySelectorAll('.b')].filter(el => /^Key[QWER]$/.test(el.dataset.code));
+  setInterval(() => { try { const sk = S.sk; if (!sk) return; for (const el of skBtns) { const c = sk.cd[el.dataset.code] || 0, max = (window.SKILLS && SKILLS[el.dataset.code].cd) || 1;
+    el.style.opacity = c > 0 ? 0.45 : 1; el.style.background = c > 0 ? `linear-gradient(to top, rgba(255,255,255,.16) ${100 - c / max * 100}%, rgba(0,0,0,.5) 0)` : ''; } } catch (e) {} }, 120);
 })();
